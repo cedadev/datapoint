@@ -1,6 +1,6 @@
 [project]
 name = "ceda-datapoint"
-version = "0.6.1"
+version = "0.6.2"
 description = "Datapoint provides python-based search/access tools for using data primarily from the CEDA Archive."
 authors = [{ name = "Daniel Westwood", email = "daniel.westwood@stfc.ac.uk" }]
 requires-python = ">=3.11,<3.15"
