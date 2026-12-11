@@ -1,36 +1,33 @@
 name: Automatic Test
-# Specify which GitHub events will trigger a CI build
 
-on: push
-# Define a single job, build
+on:
+  push:
 
 jobs:
   build:
-    # Specify an OS for the runner
     runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.11", "3.14"]
 
-    #Define steps
     steps:
-      # Firstly, checkout repo
       - name: Checkout repository
         uses: actions/checkout@v4
-      # Set up Python env
+
       - name: Setup Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      # Install dependencies
-      - name: Install Python dependencies
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
         run: |
-          python3 -m pip install --upgrade pip
-          pip3 install poetry
-          poetry install
-          
-      # Test with pytest
+          uv sync
+
       - name: Run pytest
         run: |
-          poetry run pytest
+          uv run pytest
