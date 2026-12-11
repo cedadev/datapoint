@@ -108,7 +108,7 @@ CEDA’s DataPoint package, installable with
 <p>To begin we can import the datapoint
 module and start using the search client.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">ceda_datapoint</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataPointClient</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">client</span> <span class="o">=</span> <span class="n">DataPointClient</span><span class="p">(</span><span class="n">org</span><span class="o">=</span><span class="s1">&#39;CEDA&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">client</span> <span class="o">=</span> <span class="n">DataPointClient</span><span class="p">(</span><span class="n">org</span><span class="o">=</span><span class="s1">'CEDA'</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -157,11 +157,11 @@ client under the STAC API, and the queryable terms for each of those
 collections. Alternatively these can be displayed by substituting
 <code class="docutils literal notranslate"><span class="pre">list</span></code> for <code class="docutils literal notranslate"><span class="pre">display</span></code>.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">client</span><span class="o">.</span><span class="n">list_collections</span><span class="p">()</span>
-<span class="go">[&#39;cmip6&#39;, &#39;cordex&#39;, &#39;eocis-aerosol-slstr-daily-s3a&#39;, &#39;eocis-aerosol-slstr-daily-s3b&#39;, &#39;eocis-aerosol-slstr-monthly-s3a&#39;, &#39;eocis-aerosol-slstr-monthly-s3b&#39;, &#39;eocis-arctic-sea-ice-thickness-monthly&#39;, &#39;eocis-lst-s3a-day&#39;, &#39;eocis-lst-s3a-night&#39;, &#39;eocis-lst-s3b-day&#39;, &#39;eocis-lst-s3b-night&#39;, &#39;eocis-sst-cdrv3&#39;, &#39;land_cover&#39;, &#39;sentinel1&#39;, &#39;sentinel1_ard&#39;, &#39;sentinel2_ard&#39;, &#39;ukcp&#39;]</span>
+<span class="go">['cmip6', 'cordex', 'eocis-aerosol-slstr-daily-s3a', 'eocis-aerosol-slstr-daily-s3b', 'eocis-aerosol-slstr-monthly-s3a', 'eocis-aerosol-slstr-monthly-s3b', 'eocis-arctic-sea-ice-thickness-monthly', 'eocis-lst-s3a-day', 'eocis-lst-s3a-night', 'eocis-lst-s3b-day', 'eocis-lst-s3b-night', 'eocis-sst-cdrv3', 'land_cover', 'sentinel1', 'sentinel1_ard', 'sentinel2_ard', 'ukcp']</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">client</span><span class="o">.</span><span class="n">list_query_terms</span><span class="p">(</span><span class="n">collection</span><span class="o">=</span><span class="s1">&#39;cmip6&#39;</span><span class="p">)</span>
-<span class="go">[&#39;title&#39;, &#39;datetime&#39;, &#39;updated&#39;, &#39;start_datetime&#39;, &#39;end_datetime&#39;, &#39;product&#39;, &#39;project&#39;, &#39;model_cohort&#39;, &#39;realm&#39;, &#39;cmip6:access&#39;, &#39;cmip6:retracted&#39;, &#39;cmip6:citation_url&#39;, &#39;cmip6:variable_long_name&#39;, &#39;cmip6:variable_units&#39;, &#39;cmip6:cf_standard_name&#39;, &#39;cmip6:activity_id&#39;, &#39;cmip6:data_specs_version&#39;, &#39;cmip6:experiment_title&#39;, &#39;cmip6:frequency&#39;, &#39;cmip6:further_info_url&#39;, &#39;cmip6:grid&#39;, &#39;cmip6:grid_label&#39;, &#39;cmip6:institution_id&#39;, &#39;cmip6:mip_era&#39;, &#39;cmip6:source_id&#39;, &#39;cmip6:source_type&#39;, &#39;cmip6:experiment_id&#39;, &#39;cmip6:sub_experiment_id&#39;, &#39;cmip6:nominal_resolution&#39;, &#39;cmip6:table_id&#39;, &#39;cmip6:variable_id&#39;, &#39;cmip6:variant_label&#39;, &#39;created&#39;]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">client</span><span class="o">.</span><span class="n">list_query_terms</span><span class="p">(</span><span class="n">collection</span><span class="o">=</span><span class="s1">'cmip6'</span><span class="p">)</span>
+<span class="go">['title', 'datetime', 'updated', 'start_datetime', 'end_datetime', 'product', 'project', 'model_cohort', 'realm', 'cmip6:access', 'cmip6:retracted', 'cmip6:citation_url', 'cmip6:variable_long_name', 'cmip6:variable_units', 'cmip6:cf_standard_name', 'cmip6:activity_id', 'cmip6:data_specs_version', 'cmip6:experiment_title', 'cmip6:frequency', 'cmip6:further_info_url', 'cmip6:grid', 'cmip6:grid_label', 'cmip6:institution_id', 'cmip6:mip_era', 'cmip6:source_id', 'cmip6:source_type', 'cmip6:experiment_id', 'cmip6:sub_experiment_id', 'cmip6:nominal_resolution', 'cmip6:table_id', 'cmip6:variable_id', 'cmip6:variant_label', 'created']</span>
 </pre></div>
 </div>
 <p>Now we have some basic information about the collections and their
@@ -176,19 +176,19 @@ which returns 10 items, from which we can pull a specific dataset.</p>
 <p>For CMIP6 users please be aware, there is limited coverage for cloud-optimised data formats across the <code class="docutils literal notranslate"><span class="pre">cmip6</span></code> collection. This collection is being expanded at CEDA, but if you would like to register your interest in expanding this collection please contact the CEDA helpdesk.</p>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">search_basic</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">collections</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cmip6&#39;</span><span class="p">],</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">collections</span><span class="o">=</span><span class="p">[</span><span class="s1">'cmip6'</span><span class="p">],</span>
 <span class="gp">&gt;&gt;&gt; </span>    <span class="n">query</span><span class="o">=</span><span class="p">[</span>
-<span class="gp">&gt;&gt;&gt; </span>        <span class="s1">&#39;cmip6:experiment_id=ssp585&#39;</span><span class="p">,</span>
-<span class="gp">&gt;&gt;&gt; </span>        <span class="s1">&#39;cmip6:activity_id=ScenarioMIP&#39;</span><span class="p">,</span>
-<span class="gp">&gt;&gt;&gt; </span>        <span class="s1">&#39;cmip6:institution_id=KIOST&#39;</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="s1">'cmip6:experiment_id=ssp585'</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="s1">'cmip6:activity_id=ScenarioMIP'</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="s1">'cmip6:institution_id=KIOST'</span><span class="p">,</span>
 <span class="gp">&gt;&gt;&gt; </span>    <span class="p">],</span>
 <span class="gp">&gt;&gt;&gt; </span>    <span class="n">max_items</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">search_basic</span>
-<span class="go">&lt;DataPointSearch: CEDA-333146-139631 ({&#39;collections&#39;: [&#39;cmip6&#39;], &#39;max_items&#39;: 10, &#39;query&#39;: 3})&gt;</span>
+<span class="go">&lt;DataPointSearch: CEDA-333146-139631 ({'collections': ['cmip6'], 'max_items': 10, 'query': 3})&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;cmip6:experiment_id=ssp585&#39;, &#39;cmip6:activity_id=ScenarioMIP&#39;, &#39;cmip6:institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['cmip6:experiment_id=ssp585', 'cmip6:activity_id=ScenarioMIP', 'cmip6:institution_id=KIOST'], 'max_items': 10}</span>
 </pre></div>
 </div>
 <p>From our search we can collect the cloud assets into a <code class="docutils literal notranslate"><span class="pre">cluster</span></code>,
@@ -231,7 +231,7 @@ product into an xarray dataset.</p>
 </div>
 <p>Alternatively we can open the dataset directly from the search if we
 already know the ID of the specific dataset.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">search_basic</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">&#39;CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">search_basic</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">'CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span>
 <span class="go">&lt;xarray.Dataset&gt; Size: 76MB</span>
 <span class="go">Dimensions:    (lat: 96, bnds: 2, lon: 192, time: 1032)</span>
@@ -280,20 +280,20 @@ this search. Child objects of this search will contain both sets of
 6-digit ids, plus another one for the child. We can also see the
 searched terms in the representation of this object.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">search_basic</span>
-<span class="go">&lt;DataPointSearch: CEDA-333146-139631 ({&#39;collections&#39;: [&#39;cmip6&#39;], &#39;max_items&#39;: 10, &#39;query&#39;: 3})&gt;</span>
+<span class="go">&lt;DataPointSearch: CEDA-333146-139631 ({'collections': ['cmip6'], 'max_items': 10, 'query': 3})&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;cmip6:experiment_id=ssp585&#39;, &#39;cmip6:activity_id=ScenarioMIP&#39;, &#39;cmip6:institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['cmip6:experiment_id=ssp585', 'cmip6:activity_id=ScenarioMIP', 'cmip6:institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go"> - products: 10</span>
 </pre></div>
 </div>
 <p>We can again use the standard methods to get some insight into this
 object.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">search_basic</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
-<span class="go">&lt;DataPointSearch: CEDA-333146-139631 ({&#39;collections&#39;: [&#39;cmip6&#39;], &#39;max_items&#39;: 10, &#39;query&#39;: 3})&gt;</span>
+<span class="go">&lt;DataPointSearch: CEDA-333146-139631 ({'collections': ['cmip6'], 'max_items': 10, 'query': 3})&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;experiment_id=ssp585&#39;, &#39;activity_id=ScenarioMIP&#39;, &#39;institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['experiment_id=ssp585', 'activity_id=ScenarioMIP', 'institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go"> - products: 10</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">search_basic</span><span class="o">.</span><span class="n">help</span><span class="p">()</span>
 <span class="go">DataPointSearch Help:</span>
@@ -364,10 +364,10 @@ data for the item.</p>
 <p>We can get a dictionary of <code class="docutils literal notranslate"><span class="pre">DataPointItems</span></code> represented by this search
 from the <code class="docutils literal notranslate"><span class="pre">items</span></code> property.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">search_basic</span><span class="o">.</span><span class="n">items</span>
-<span class="go">{&#39;CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106&#39;: &lt;DataPointItem: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106 (Collection: cmip6)&gt;</span>
+<span class="go">{'CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106': &lt;DataPointItem: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106 (Collection: cmip6)&gt;</span>
 <span class="go">  - url: https://api.stac.ceda.ac.uk</span>
 <span class="go">  - organisation: CEDA</span>
-<span class="go">  - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;experiment_id=ssp585&#39;, &#39;activity_id=ScenarioMIP&#39;, &#39;institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go">  - search_terms: {'collections': ['cmip6'], 'query': ['experiment_id=ssp585', 'activity_id=ScenarioMIP', 'institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go">  - collection: cmip6</span>
 <span class="go">  - item: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106</span>
 <span class="go">  - assets: 2</span>
@@ -383,8 +383,8 @@ from the <code class="docutils literal notranslate"><span class="pre">items</spa
 <span class="go">- product: model-output</span>
 <span class="go">- project: CMIP6</span>
 <span class="go">- model_cohort: Registered</span>
-<span class="go">- realm: [&#39;atmos&#39;]</span>
-<span class="go">- cmip6:access: [&#39;HTTPServer&#39;]</span>
+<span class="go">- realm: ['atmos']</span>
+<span class="go">- cmip6:access: ['HTTPServer']</span>
 <span class="go">- cmip6:retracted: False</span>
 <span class="go">- cmip6:citation_url: http://cera-www.dkrz.de/WDCC/meta/CMIP6/CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.3hr.huss.gr1.v20200825.json</span>
 <span class="go">- cmip6:variable_long_name: Near-Surface Specific Humidity</span>
@@ -427,20 +427,20 @@ from the <code class="docutils literal notranslate"><span class="pre">items</spa
 </ul>
 <p>Example query where the single-search selections will be applied:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
-<span class="go">   collections=[&#39;example_collection&#39;], # Any nested collections will now also be searched.</span>
+<span class="go">   collections=['example_collection'], # Any nested collections will now also be searched.</span>
 <span class="go">   intersects={</span>
-<span class="go">      &quot;type&quot;: &quot;Polygon&quot;,</span>
-<span class="go">      &quot;coordinates&quot;: [[[6, 53], [7, 53], [7, 54], [6, 54], [6, 53]]],</span>
+<span class="go">      "type": "Polygon",</span>
+<span class="go">      "coordinates": [[[6, 53], [7, 53], [7, 54], [6, 54], [6, 53]]],</span>
 <span class="go">   }, # Intersection also applied to xarray Dataset</span>
-<span class="go">   datetime=&#39;2025-01-01/2025-12-31&#39;,</span>
+<span class="go">   datetime='2025-01-01/2025-12-31',</span>
 <span class="go">   query=[</span>
-<span class="go">      &#39;cmip6:experiment_id=001&#39;,</span>
-<span class="go">      &#39;variables=clt&#39;,</span>
+<span class="go">      'cmip6:experiment_id=001',</span>
+<span class="go">      'variables=clt',</span>
 <span class="go">   ],</span>
 <span class="go">   data_selection={</span>
-<span class="go">      &#39;variables&#39;:[&#39;clt&#39;], # Alternative variable search</span>
-<span class="go">      &#39;sel&#39;:{</span>
-<span class="go">         &#39;nv&#39;:slice(0,5)</span>
+<span class="go">      'variables':['clt'], # Alternative variable search</span>
+<span class="go">      'sel':{</span>
+<span class="go">         'nv':slice(0,5)</span>
 <span class="go">      }</span>
 <span class="go">   }</span>
 <span class="go">)</span>
@@ -476,7 +476,7 @@ open all the cloud datasets of different types.</p>
 <span class="go">&lt;DataPointCluster: CEDA-333146-139631-409864 (Datasets: 10)&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;cmip6:experiment_id=ssp585&#39;, &#39;cmip6:activity_id=ScenarioMIP&#39;, &#39;cmip6:institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['cmip6:experiment_id=ssp585', 'cmip6:activity_id=ScenarioMIP', 'cmip6:institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go"> - products: 10</span>
 <span class="go">Products:</span>
 <span class="go"> - CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file: kerchunk</span>
@@ -501,7 +501,7 @@ open all the cloud datasets of different types.</p>
 <span class="go">&lt;DataPointCluster: CEDA-333146-139631-409864 (Datasets: 10)&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;experiment_id=ssp585&#39;, &#39;activity_id=ScenarioMIP&#39;, &#39;institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['experiment_id=ssp585', 'activity_id=ScenarioMIP', 'institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go"> - products: 10</span>
 <span class="go">Products:</span>
 <span class="go"> - CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file: kerchunk</span>
@@ -523,7 +523,7 @@ search object.</p>
 <span class="go">[&lt;DataPointCloudProduct: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file (Format: kerchunk)&gt;</span>
 <span class="go">  - url: https://api.stac.ceda.ac.uk</span>
 <span class="go">  - organisation: CEDA</span>
-<span class="go">  - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;experiment_id=ssp585&#39;, &#39;activity_id=ScenarioMIP&#39;, &#39;institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go">  - search_terms: {'collections': ['cmip6'], 'query': ['experiment_id=ssp585', 'activity_id=ScenarioMIP', 'institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go">  - collection: cmip6</span>
 <span class="go">  - item: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106</span>
 <span class="go">  - assets: 2</span>
@@ -545,12 +545,12 @@ search object.</p>
 <p>We can select a specific <code class="docutils literal notranslate"><span class="pre">CloudProduct</span></code> from the cluster simply by
 indexing the cluster, or selecting the ID (which can be seen from the
 representation above):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cloud1</span> <span class="o">=</span> <span class="n">cluster</span><span class="p">[</span><span class="s1">&#39;CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file&#39;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cloud1</span> <span class="o">=</span> <span class="n">cluster</span><span class="p">[</span><span class="s1">'CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file'</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cloud1</span>
 <span class="go">&lt;DataPointCloudProduct: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file (Format: kerchunk)&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;experiment_id=ssp585&#39;, &#39;activity_id=ScenarioMIP&#39;, &#39;institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['experiment_id=ssp585', 'activity_id=ScenarioMIP', 'institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go"> - collection: cmip6</span>
 <span class="go"> - item: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106</span>
 <span class="go"> - assets: 2</span>
@@ -575,7 +575,7 @@ including all the attributes belonging to the parent Item.</p>
 <span class="go">&lt;DataPointCloudProduct: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106-reference_file (Format: kerchunk)&gt;</span>
 <span class="go"> - url: https://api.stac.ceda.ac.uk</span>
 <span class="go"> - organisation: CEDA</span>
-<span class="go"> - search_terms: {&#39;collections&#39;: [&#39;cmip6&#39;], &#39;query&#39;: [&#39;experiment_id=ssp585&#39;, &#39;activity_id=ScenarioMIP&#39;, &#39;institution_id=KIOST&#39;], &#39;max_items&#39;: 10}</span>
+<span class="go"> - search_terms: {'collections': ['cmip6'], 'query': ['experiment_id=ssp585', 'activity_id=ScenarioMIP', 'institution_id=KIOST'], 'max_items': 10}</span>
 <span class="go"> - collection: cmip6</span>
 <span class="go"> - item: CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.vas.gr1.v20191106</span>
 <span class="go"> - assets: 2</span>
@@ -598,39 +598,39 @@ including all the attributes belonging to the parent Item.</p>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cloud1</span><span class="o">.</span><span class="n">attributes</span>
 <span class="go">{</span>
-<span class="go">   &#39;title&#39;: &#39;CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.uas.gr1.v20210319&#39;,</span>
-<span class="go">   &#39;datetime&#39;: &#39;2058-01-01T12:00:00Z&#39;,</span>
-<span class="go">   &#39;updated&#39;: &#39;2025-01-24T20:07:50.344473Z&#39;,</span>
-<span class="go">   &#39;start_datetime&#39;: &#39;2015-01-17T12:00:00Z&#39;,</span>
-<span class="go">   &#39;end_datetime&#39;: &#39;2100-12-17T12:00:00Z&#39;,</span>
-<span class="go">   &#39;product&#39;: &#39;model-output&#39;,</span>
-<span class="go">   &#39;project&#39;: &#39;CMIP6&#39;,</span>
-<span class="go">   &#39;model_cohort&#39;: &#39;Registered&#39;,</span>
-<span class="go">   &#39;realm&#39;: [&#39;atmos&#39;],</span>
-<span class="go">   &#39;cmip6:access&#39;: [&#39;HTTPServer&#39;],</span>
-<span class="go">   &#39;cmip6:retracted&#39;: False,</span>
-<span class="go">   &#39;cmip6:citation_url&#39;: &#39;http://cera-www.dkrz.de/WDCC/meta/CMIP6/CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.uas.gr1.v20210319.json&#39;,</span>
-<span class="go">   &#39;cmip6:variable_long_name&#39;: &#39;Eastward Near-Surface Wind&#39;,</span>
-<span class="go">   &#39;cmip6:variable_units&#39;: &#39;m s-1&#39;,</span>
-<span class="go">   &#39;cmip6:cf_standard_name&#39;: &#39;eastward_wind&#39;,</span>
-<span class="go">   &#39;cmip6:activity_id&#39;: &#39;ScenarioMIP&#39;,</span>
-<span class="go">   &#39;cmip6:data_specs_version&#39;: &#39;01.00.30&#39;,</span>
-<span class="go">   &#39;cmip6:experiment_title&#39;: &#39;update of RCP8.5 based on SSP5&#39;,</span>
-<span class="go">   &#39;cmip6:frequency&#39;: &#39;mon&#39;,</span>
-<span class="go">   &#39;cmip6:further_info_url&#39;: &#39;https://furtherinfo.es-doc.org/CMIP6.KIOST.KIOST-ESM.ssp585.none.r1i1p1f1&#39;,</span>
-<span class="go">   &#39;cmip6:grid&#39;: &#39;atmos data regridded from Cubed-sphere (c48) to 94X192&#39;,</span>
-<span class="go">   &#39;cmip6:grid_label&#39;: &#39;gr1&#39;,</span>
-<span class="go">   &#39;cmip6:institution_id&#39;: &#39;KIOST&#39;,</span>
-<span class="go">   &#39;cmip6:mip_era&#39;: &#39;CMIP6&#39;,</span>
-<span class="go">   &#39;cmip6:source_id&#39;: &#39;KIOST-ESM&#39;,</span>
-<span class="go">   &#39;cmip6:source_type&#39;: &#39;AGCM&#39;,</span>
-<span class="go">   &#39;cmip6:experiment_id&#39;: &#39;ssp585&#39;,</span>
-<span class="go">   &#39;cmip6:sub_experiment_id&#39;: &#39;none&#39;,</span>
-<span class="go">   &#39;cmip6:nominal_resolution&#39;: &#39;250 km&#39;,</span>
-<span class="go">   &#39;cmip6:table_id&#39;: &#39;Amon&#39;,</span>
-<span class="go">   &#39;cmip6:variable_id&#39;: &#39;uas&#39;,</span>
-<span class="go">   &#39;cmip6:variant_label&#39;: &#39;r1i1p1f1&#39;,</span>
-<span class="go">   &#39;created&#39;: &#39;2025-01-24T20:07:50.344473Z&#39;</span>
+<span class="go">   'title': 'CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.uas.gr1.v20210319',</span>
+<span class="go">   'datetime': '2058-01-01T12:00:00Z',</span>
+<span class="go">   'updated': '2025-01-24T20:07:50.344473Z',</span>
+<span class="go">   'start_datetime': '2015-01-17T12:00:00Z',</span>
+<span class="go">   'end_datetime': '2100-12-17T12:00:00Z',</span>
+<span class="go">   'product': 'model-output',</span>
+<span class="go">   'project': 'CMIP6',</span>
+<span class="go">   'model_cohort': 'Registered',</span>
+<span class="go">   'realm': ['atmos'],</span>
+<span class="go">   'cmip6:access': ['HTTPServer'],</span>
+<span class="go">   'cmip6:retracted': False,</span>
+<span class="go">   'cmip6:citation_url': 'http://cera-www.dkrz.de/WDCC/meta/CMIP6/CMIP6.ScenarioMIP.KIOST.KIOST-ESM.ssp585.r1i1p1f1.Amon.uas.gr1.v20210319.json',</span>
+<span class="go">   'cmip6:variable_long_name': 'Eastward Near-Surface Wind',</span>
+<span class="go">   'cmip6:variable_units': 'm s-1',</span>
+<span class="go">   'cmip6:cf_standard_name': 'eastward_wind',</span>
+<span class="go">   'cmip6:activity_id': 'ScenarioMIP',</span>
+<span class="go">   'cmip6:data_specs_version': '01.00.30',</span>
+<span class="go">   'cmip6:experiment_title': 'update of RCP8.5 based on SSP5',</span>
+<span class="go">   'cmip6:frequency': 'mon',</span>
+<span class="go">   'cmip6:further_info_url': 'https://furtherinfo.es-doc.org/CMIP6.KIOST.KIOST-ESM.ssp585.none.r1i1p1f1',</span>
+<span class="go">   'cmip6:grid': 'atmos data regridded from Cubed-sphere (c48) to 94X192',</span>
+<span class="go">   'cmip6:grid_label': 'gr1',</span>
+<span class="go">   'cmip6:institution_id': 'KIOST',</span>
+<span class="go">   'cmip6:mip_era': 'CMIP6',</span>
+<span class="go">   'cmip6:source_id': 'KIOST-ESM',</span>
+<span class="go">   'cmip6:source_type': 'AGCM',</span>
+<span class="go">   'cmip6:experiment_id': 'ssp585',</span>
+<span class="go">   'cmip6:sub_experiment_id': 'none',</span>
+<span class="go">   'cmip6:nominal_resolution': '250 km',</span>
+<span class="go">   'cmip6:table_id': 'Amon',</span>
+<span class="go">   'cmip6:variable_id': 'uas',</span>
+<span class="go">   'cmip6:variant_label': 'r1i1p1f1',</span>
+<span class="go">   'created': '2025-01-24T20:07:50.344473Z'</span>
 <span class="go">}</span>
 </pre></div>
 </div>

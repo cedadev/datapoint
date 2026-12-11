@@ -99,20 +99,20 @@ access our collection, but DataPoint is unique in that it is automatically confi
 <p>Example search
 .. code:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
-<span class="go">   collections=[&#39;example_collection&#39;], # Any nested collections will now also be searched.</span>
+<span class="go">   collections=['example_collection'], # Any nested collections will now also be searched.</span>
 <span class="go">   intersects={</span>
-<span class="go">      &quot;type&quot;: &quot;Polygon&quot;,</span>
-<span class="go">      &quot;coordinates&quot;: [[[6, 53], [7, 53], [7, 54], [6, 54], [6, 53]]],</span>
+<span class="go">      "type": "Polygon",</span>
+<span class="go">      "coordinates": [[[6, 53], [7, 53], [7, 54], [6, 54], [6, 53]]],</span>
 <span class="go">   }, # Intersection also applied to xarray Dataset</span>
-<span class="go">   datetime=&#39;2025-01-01/2025-12-31&#39;,</span>
+<span class="go">   datetime='2025-01-01/2025-12-31',</span>
 <span class="go">   query=[</span>
-<span class="go">      &#39;cmip6:experiment_id=001&#39;,</span>
-<span class="go">      &#39;variables=clt&#39;,</span>
+<span class="go">      'cmip6:experiment_id=001',</span>
+<span class="go">      'variables=clt',</span>
 <span class="go">   ],</span>
 <span class="go">   data_selection={</span>
-<span class="go">      &#39;variables&#39;:[&#39;clt&#39;],  # Alternative variable search</span>
-<span class="go">      &#39;sel&#39;:{</span>
-<span class="go">         &#39;nv&#39;:slice(0,5)</span>
+<span class="go">      'variables':['clt'],  # Alternative variable search</span>
+<span class="go">      'sel':{</span>
+<span class="go">         'nv':slice(0,5)</span>
 <span class="go">      }</span>
 <span class="go">   }</span>
 <span class="go">)</span>

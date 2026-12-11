@@ -85,9 +85,9 @@
            <div itemprop="articleBody">
              
   <h1>Source code for ceda_datapoint.core.cloud</h1><div class="highlight"><pre>
-<span></span><span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Daniel Westwood&quot;</span>
-<span class="n">__contact__</span> <span class="o">=</span> <span class="s2">&quot;daniel.westwood@stfc.ac.uk&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;Copyright 2024 United Kingdom Research and Innovation&quot;</span>
+<span></span><span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Daniel Westwood"</span>
+<span class="n">__contact__</span> <span class="o">=</span> <span class="s2">"daniel.westwood@stfc.ac.uk"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright 2024 United Kingdom Research and Innovation"</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -117,9 +117,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_decode_polygon</span><span class="p">(</span><span class="n">spatial_dims</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">coordinates</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Decode GeoJSON Polygon to xarray Selection.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">selects</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">dim</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">spatial_dims</span><span class="p">):</span>
         <span class="n">corners</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coordinates</span><span class="p">]</span>
@@ -129,10 +129,10 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_decode_datetime_xr</span><span class="p">(</span><span class="n">datetime</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Decode pystac datetime to xarray select.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">slice</span><span class="p">(</span><span class="n">dt</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dt</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -142,14 +142,14 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_decode_datetime_cf</span><span class="p">(</span><span class="n">datetime</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Decode pystac datetime to cf-python subspace.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">cf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">&#39;Package &quot;cf-python&quot; not installed&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">'Package "cf-python" not installed'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">datetime</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
 
     <span class="c1"># Determine if a range or a single value for datetime and</span>
     <span class="c1"># provide the appropriate cf query objcet to provide to the</span>
@@ -159,13 +159,13 @@
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">cf</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">cf</span><span class="o">.</span><span class="n">dt</span><span class="p">(</span><span class="n">dt</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Can&#39;t decode datetime specification: </span><span class="si">{</span><span class="n">datetime</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Can't decode datetime specification: </span><span class="si">{</span><span class="n">datetime</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_find_spatial_dims</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Determine the names of the spatial dimensions.&quot;&quot;&quot;</span>
-    <span class="n">lat</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">&quot;latitude&quot;</span><span class="p">]),</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">lon</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">&quot;longitude&quot;</span><span class="p">]),</span> <span class="kc">None</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Determine the names of the spatial dimensions."""</span>
+    <span class="n">lat</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">]),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">lon</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">]),</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="n">warn_skip_spatial</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="n">lat</span> <span class="ow">in</span> <span class="n">PAIRS_ONLY</span><span class="p">:</span>
@@ -177,11 +177,11 @@
 
     <span class="k">if</span> <span class="n">warn_skip_spatial</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="s2">&quot;Spatial AOI skipped - could not identify spatial dimensions. &quot;</span>
-            <span class="s2">&quot;Accepted latitude aliases are: &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s1">&#39;latitude&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2">; &quot;</span>
-            <span class="s2">&quot;accepted longitude aliases are: &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s1">&#39;longitude&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="s2">"Spatial AOI skipped - could not identify spatial dimensions. "</span>
+            <span class="s2">"Accepted latitude aliases are: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s1">'latitude'</span><span class="p">])</span><span class="si">}</span><span class="s2">; "</span>
+            <span class="s2">"accepted longitude aliases are: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s1">'longitude'</span><span class="p">])</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
 
@@ -194,31 +194,31 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_convert_lat_lon_names</span><span class="p">(</span><span class="n">selection_args</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert latitude/longitude dimension aliases to canonical names.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert latitude/longitude dimension aliases to canonical names."""</span>
     <span class="n">formatted_selection_args</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">selection_args</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-        <span class="n">lat_names</span> <span class="o">=</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">&quot;latitude&quot;</span><span class="p">]</span>
-        <span class="n">lon_names</span> <span class="o">=</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">&quot;longitude&quot;</span><span class="p">]</span>
+        <span class="n">lat_names</span> <span class="o">=</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">]</span>
+        <span class="n">lon_names</span> <span class="o">=</span> <span class="n">LATLON_ALIASES</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">lat_names</span><span class="p">:</span>
-            <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">&quot;latitude&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
         <span class="k">elif</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">lon_names</span><span class="p">:</span>
-            <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">&quot;longitude&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Unrecognised spatial dimension </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">. &quot;</span>
-                <span class="s2">&quot;Expected a latitude alias &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">lat_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> or a longitude alias &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">lon_names</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Unrecognised spatial dimension </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">. "</span>
+                <span class="s2">"Expected a latitude alias "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">lat_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> or a longitude alias "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">lon_names</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-    <span class="k">if</span> <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">&quot;latitude&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="n">PAIRS_ONLY</span><span class="p">:</span>
-        <span class="n">lo</span> <span class="o">=</span> <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">&quot;longitude&quot;</span><span class="p">]</span>
-        <span class="n">la</span> <span class="o">=</span> <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">&quot;latitude&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">PAIRS_ONLY</span><span class="p">:</span>
+        <span class="n">lo</span> <span class="o">=</span> <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">]</span>
+        <span class="n">la</span> <span class="o">=</span> <span class="n">formatted_selection_args</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">lo</span> <span class="o">!=</span> <span class="n">PAIRS_ONLY</span><span class="p">[</span><span class="o">-</span><span class="n">PAIRS_ONLY</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">la</span><span class="p">)]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Mismatching lat/lon dimension names: </span><span class="si">{</span><span class="n">la</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">lo</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s1">&#39; - pairing is enforced on the labels: &quot;</span><span class="si">{</span><span class="n">PAIRS_ONLY</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"Mismatching lat/lon dimension names: </span><span class="si">{</span><span class="n">la</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">lo</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s1">' - pairing is enforced on the labels: "</span><span class="si">{</span><span class="n">PAIRS_ONLY</span><span class="si">}</span><span class="s1">"'</span><span class="p">,</span>
             <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">formatted_selection_args</span>
@@ -227,10 +227,10 @@
 <div class="viewcode-block" id="DataPointCloudProduct">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCloudProduct">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataPointCloudProduct</span><span class="p">(</span><span class="n">BasicAsset</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Object for storing and manipulating a single cloud product</span>
 <span class="sd">    i.e Kerchunk/Zarr/CFA.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -238,14 +238,14 @@
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">cloudf</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;xarray&quot;</span><span class="p">,</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"xarray"</span><span class="p">,</span>
         <span class="n">meta</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">stac_attrs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">properties</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">mapper</span><span class="p">:</span> <span class="n">DataPointMapper</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">data_selection</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialise a single cloud product object. The cloud product has identical</span>
 <span class="sd">        properties and attributes to the parent item, but now represents a single</span>
 <span class="sd">        reference dataset.</span>
@@ -265,11 +265,11 @@
 <span class="sd">        :param stac_attrs:  (dict) Attributes of the item outside the ``properties``.</span>
 
 <span class="sd">        :param properties:  (dict) Properties of the item in the ``properties`` field.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;xarray&quot;</span><span class="p">,</span> <span class="s2">&quot;cf&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"xarray"</span><span class="p">,</span> <span class="s2">"cf"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s1">&#39;Bad mode value </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">: only &quot;xarray&quot; and &quot;cf&quot; are valid modes.&#39;</span>
+                <span class="sa">f</span><span class="s1">'Bad mode value </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">: only "xarray" and "cf" are valid modes.'</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="n">mode</span>
 
@@ -287,50 +287,50 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span> <span class="o">=</span> <span class="n">data_selection</span> <span class="ow">or</span> <span class="p">{}</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;cloud_format&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cloudf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"cloud_format"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cloudf</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">"all"</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_visibility</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&lt;DataPointCloudProduct: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="si">}</span><span class="s2"> (Format: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span><span class="si">}</span><span class="s2">)&gt;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;DataPointCloudProduct: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="si">}</span><span class="s2"> (Format: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span><span class="si">}</span><span class="s2">)&gt;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Representation of this class using the meta components&quot;&quot;&quot;</span>
-        <span class="nb">repr</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Attributes:&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Representation of this class using the meta components"""</span>
+        <span class="nb">repr</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Attributes:"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;   &lt;empty&gt;&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">)</span>
+            <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"   &lt;empty&gt;"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; - </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">)</span>
+            <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">" - </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cloud_format</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read-only property&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Read-only property"""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span>
 
 <div class="viewcode-block" id="DataPointCloudProduct.help">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCloudProduct.help">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">help</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Display public methods for this object.&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;DataPointCloudProduct Help:&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &gt; product.info() - Get information about this cloud product.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Display public methods for this object."""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"DataPointCloudProduct Help:"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" &gt; product.info() - Get information about this cloud product."</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="s2">&quot; &gt; product.open_dataset() - Open the dataset for this cloud product (in xarray)&quot;</span>
+            <span class="s2">" &gt; product.open_dataset() - Open the dataset for this cloud product (in xarray)"</span>
         <span class="p">)</span>
-        <span class="c1"># print(&#39; &gt; product.open_asset() - Overrides BasicAsset get method&#39;)</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">DataPointCloudProduct</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">help</span><span class="p">(</span><span class="n">additionals</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;href&quot;</span><span class="p">,</span> <span class="s2">&quot;cloud_format&quot;</span><span class="p">])</span></div>
+        <span class="c1"># print(' &gt; product.open_asset() - Overrides BasicAsset get method')</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">DataPointCloudProduct</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">help</span><span class="p">(</span><span class="n">additionals</span><span class="o">=</span><span class="p">[</span><span class="s2">"href"</span><span class="p">,</span> <span class="s2">"cloud_format"</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="DataPointCloudProduct.info">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCloudProduct.info">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Display information about this object&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Display information about this object"""</span>
         <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">())</span></div>
 
 
@@ -339,16 +339,16 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">open_asset</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">local_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">prepare_data</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override for basic asset get function.</span>
 
 <span class="sd">        :param local_only:  (bool) Switch to using local-only files - DataPoint will</span>
 <span class="sd">            convert all hrefs and internal Kerchunk links to use local paths. Note</span>
-<span class="sd">            that local_only is only available for the &#39;xarray&#39; mode.</span>
+<span class="sd">            that local_only is only available for the 'xarray' mode.</span>
 
 <span class="sd">        :param prepare_data:  (bool) Apply dataset selections after opening.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">,</span> <span class="n">prepare_data</span><span class="o">=</span><span class="n">prepare_data</span><span class="p">)</span></div>
 
 
@@ -356,12 +356,12 @@
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCloudProduct.open_dataset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">open_dataset</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;xarray&quot;</span><span class="p">,</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"xarray"</span><span class="p">,</span>
         <span class="n">local_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">prepare_data</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span> <span class="o">|</span> <span class="n">FieldList</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open the dataset for this product.</span>
 
 <span class="sd">        Specific methods to open cloud formats are private since</span>
@@ -369,43 +369,43 @@
 <span class="sd">        input.</span>
 
 <span class="sd">        :param mode:  (str) Library to use for opening datasets. Can be either</span>
-<span class="sd">            &#39;xarray&#39;, returning a `xr.Dataset` object, or &#39;cf&#39;, returning a</span>
+<span class="sd">            'xarray', returning a `xr.Dataset` object, or 'cf', returning a</span>
 <span class="sd">            `cf.FieldList` object.</span>
 
 <span class="sd">        :param local_only:  (bool) Switch to using local-only files - DataPoint will</span>
 <span class="sd">            convert all hrefs and internal Kerchunk links to use local paths. Note</span>
-<span class="sd">            that local_only is only available for the &#39;xarray&#39; mode.</span>
+<span class="sd">            that local_only is only available for the 'xarray' mode.</span>
 
 <span class="sd">        :param prepare_data:  (bool) Apply dataset selections after opening.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">!=</span> <span class="s2">&quot;xarray&quot;</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">!=</span> <span class="s2">"xarray"</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">&quot;Non-xarray opening is not implemented for cloud products yet.&quot;</span>
+                <span class="s2">"Non-xarray opening is not implemented for cloud products yet."</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No cloud format given for this dataset&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No cloud format given for this dataset"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Cloud assets with no &quot;href&quot; are not supported&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Cloud assets with no "href" are not supported'</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">==</span> <span class="s2">&quot;local-only&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">local_only</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">==</span> <span class="s2">"local-only"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">local_only</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Href not reachable via https, please use `local_only=True` &quot;</span>
-                <span class="s2">&quot;to open this dataset.&quot;</span>
+                <span class="s2">"Href not reachable via https, please use `local_only=True` "</span>
+                <span class="s2">"to open this dataset."</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">local_only</span> <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;cf&quot;</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&#39;local_only&#39; is not supported in &#39;cf&#39; mode.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">local_only</span> <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"cf"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'local_only' is not supported in 'cf' mode."</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;xarray&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"xarray"</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">open_dataset_with_xr</span><span class="p">(</span>
                 <span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">,</span>
                 <span class="n">prepare_data</span><span class="o">=</span><span class="n">prepare_data</span><span class="p">,</span>
                 <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
             <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;cf&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"cf"</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">open_dataset_with_cf</span><span class="p">(</span>
                 <span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">,</span>
                 <span class="n">prepare_data</span><span class="o">=</span><span class="n">prepare_data</span><span class="p">,</span>
@@ -413,7 +413,7 @@
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s1">&#39;Only &quot;xarray&quot; and &quot;cf&quot; are valid modes. Got mode of: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="sa">f</span><span class="s1">'Only "xarray" and "cf" are valid modes. Got mode of: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">'</span>
             <span class="p">)</span></div>
 
 
@@ -422,7 +422,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">open_dataset_with_xr</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">local_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">prepare_data</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open the dataset for this product with xarray.</span>
 
 <span class="sd">        Returns a `xr.Dataset` object representing the dataset.</span>
@@ -432,19 +432,19 @@
 
 <span class="sd">        :param prepare_data:  (bool) Apply dataset selections after opening.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;kerchunk&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"kerchunk"</span><span class="p">:</span>
                 <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open_kerchunk</span><span class="p">(</span><span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;CFA&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"CFA"</span><span class="p">:</span>
                 <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open_cfa</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;zarr&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"zarr"</span><span class="p">:</span>
                 <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open_zarr</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;cog&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"cog"</span><span class="p">:</span>
                 <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open_cog</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s1">&#39;Cloud format not recognised - must be one of (&quot;kerchunk&quot;, &quot;CFA&quot;, &quot;zarr&quot;, &quot;cog&quot;)&#39;</span>
+                    <span class="s1">'Cloud format not recognised - must be one of ("kerchunk", "CFA", "zarr", "cog")'</span>
                 <span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">prepare_data</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">ds</span>
@@ -455,7 +455,7 @@
             <span class="k">raise</span> <span class="n">err</span>
         <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
-                <span class="s2">&quot;The requested resource could not be located: &quot;</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"The requested resource could not be located: "</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span></div>
 
 
@@ -464,7 +464,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">open_dataset_with_cf</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">local_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">prepare_data</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FieldList</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open the dataset for this product with cf-python.</span>
 
 <span class="sd">        Returns a `cf.FieldList` object of one or more `cf.Field` objects</span>
@@ -473,29 +473,29 @@
 <span class="sd">        :param local_only:  (bool) Switch to using local-only files - DataPoint will</span>
 <span class="sd">            convert all hrefs and internal Kerchunk links to use local paths.</span>
 
-<span class="sd">        :param prepare_data:  (bool) Apply dataset selections (&#39;subspaces&#39;</span>
-<span class="sd">            in &#39;cf-python&#39; terminology) after opening.</span>
+<span class="sd">        :param prepare_data:  (bool) Apply dataset selections ('subspaces'</span>
+<span class="sd">            in 'cf-python' terminology) after opening.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Import internally to avoid a hard dependency - have set in</span>
-        <span class="c1"># packaging (pyproject.toml) as &#39;cf-output&#39; install extra category</span>
+        <span class="c1"># packaging (pyproject.toml) as 'cf-output' install extra category</span>
         <span class="k">if</span> <span class="n">cf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">&#39;Package &quot;cf-python&quot; not installed&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">'Package "cf-python" not installed'</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;zarr&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"zarr"</span><span class="p">:</span>
             <span class="c1"># Open Zarr to cf</span>
             <span class="n">fl</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;kerchunk&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"kerchunk"</span><span class="p">:</span>
             <span class="n">fl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open_kerchunk_cf</span><span class="p">(</span><span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;CFA&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"CFA"</span><span class="p">:</span>
             <span class="c1"># Open CFA</span>
-            <span class="n">fl</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="p">,</span> <span class="n">cfa</span><span class="o">=</span><span class="s2">&quot;field&quot;</span><span class="p">)</span>
+            <span class="n">fl</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="p">,</span> <span class="n">cfa</span><span class="o">=</span><span class="s2">"field"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># Not supporting the &#39;cog&#39; case here since this isn&#39;t</span>
+            <span class="c1"># Not supporting the 'cog' case here since this isn't</span>
             <span class="c1"># supported by cf-python</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s1">&#39;Cloud format not recognised - must be one of (&quot;kerchunk&quot;, &quot;CFA&quot;, &#39;</span>
-                <span class="s1">&#39;&quot;zarr&quot;) for opening in the &quot;cf&quot; mode.&#39;</span>
+                <span class="s1">'Cloud format not recognised - must be one of ("kerchunk", "CFA", '</span>
+                <span class="s1">'"zarr") for opening in the "cf" mode.'</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">prepare_data</span><span class="p">:</span>
@@ -509,9 +509,9 @@
         <span class="c1"># Parse kwargs</span>
         <span class="n">mapper_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">mapper_kwargs</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;mapper_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="n">mapper_kwargs</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mapper_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="n">mapper_kwargs</span>
         <span class="p">)</span>
-        <span class="n">open_zarr_kwargs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;open_zarr_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="n">open_zarr_kwargs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"open_zarr_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
 
         <span class="c1"># Local or remote HREF</span>
         <span class="n">href</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span>
@@ -522,13 +522,13 @@
         <span class="c1"># Important: need BOTH of these to be set True else get</span>
         <span class="c1"># (a)sync inconsistency issues.</span>
         <span class="n">zarr_kwargs</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;remote_options&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;asynchronous&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-            <span class="s2">&quot;asynchronous&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"remote_options"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"asynchronous"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s2">"asynchronous"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
         <span class="p">}</span> <span class="o">|</span> <span class="n">open_zarr_kwargs</span>
 
         <span class="c1"># Create the filesystem and mapping object</span>
         <span class="n">fs</span> <span class="o">=</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">filesystem</span><span class="p">(</span>
-            <span class="s2">&quot;reference&quot;</span><span class="p">,</span> <span class="n">fo</span><span class="o">=</span><span class="n">href</span><span class="p">,</span> <span class="n">remote_protocol</span><span class="o">=</span><span class="s2">&quot;https&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">zarr_kwargs</span>
+            <span class="s2">"reference"</span><span class="p">,</span> <span class="n">fo</span><span class="o">=</span><span class="n">href</span><span class="p">,</span> <span class="n">remote_protocol</span><span class="o">=</span><span class="s2">"https"</span><span class="p">,</span> <span class="o">**</span><span class="n">zarr_kwargs</span>
         <span class="p">)</span>
         <span class="n">kerchunk</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">get_mapper</span><span class="p">()</span>
 
@@ -541,49 +541,49 @@
         <span class="n">mapper_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open a kerchunk dataset in xarray</span>
 
 <span class="sd">        :param local_only:  (bool) Switch to using local-only files - DataPoint will</span>
 <span class="sd">            convert all hrefs and internal Kerchunk links to use local paths.</span>
 
-<span class="sd">        :param mapper_kwargs: (dict) Kwargs to provide to Kerchunk&#39;s fsspec mapper.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        :param mapper_kwargs: (dict) Kwargs to provide to Kerchunk's fsspec mapper.</span>
+<span class="sd">        """</span>
 
         <span class="n">mapper_kwargs</span> <span class="o">=</span> <span class="n">mapper_kwargs</span> <span class="ow">or</span> <span class="p">{}</span>
 
         <span class="n">href</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span>
         <span class="n">mapper_kwargs</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;mapper_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="n">mapper_kwargs</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mapper_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="n">mapper_kwargs</span>
         <span class="p">)</span>
-        <span class="n">open_zarr_kwargs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;open_zarr_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="n">open_zarr_kwargs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"open_zarr_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
 
         <span class="k">if</span> <span class="n">local_only</span><span class="p">:</span>
             <span class="n">href</span> <span class="o">=</span> <span class="n">_fetch_kerchunk_make_local</span><span class="p">(</span><span class="n">href</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">href</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;kerchunk&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">open_zarr_kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">href</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"kerchunk"</span><span class="p">,</span> <span class="o">**</span><span class="n">open_zarr_kwargs</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_open_cfa</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">cfa_options</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open a CFA dataset in xarray</span>
 
 <span class="sd">        :param cfa_options:     (dict) Configuration options to pass to the CFA engine</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">cfa_options</span> <span class="o">=</span> <span class="n">cfa_options</span> <span class="ow">or</span> <span class="p">{}</span>
 
         <span class="n">href</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span>
 
         <span class="n">open_xarray_kwargs</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;open_xarray_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"open_xarray_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
         <span class="p">)</span> <span class="o">|</span> <span class="n">kwargs</span>
 
         <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span>
-            <span class="n">href</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;CFA&quot;</span><span class="p">,</span> <span class="n">cfa_options</span><span class="o">=</span><span class="n">cfa_options</span><span class="p">,</span> <span class="o">**</span><span class="n">open_xarray_kwargs</span>
+            <span class="n">href</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"CFA"</span><span class="p">,</span> <span class="n">cfa_options</span><span class="o">=</span><span class="n">cfa_options</span><span class="p">,</span> <span class="o">**</span><span class="n">open_xarray_kwargs</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_open_zarr</span><span class="p">(</span>
@@ -592,10 +592,10 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 
         <span class="n">open_zarr_kwargs</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;open_zarr_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"open_zarr_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
         <span class="p">)</span> <span class="o">|</span> <span class="n">kwargs</span>
 
-        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;zarr&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">open_zarr_kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"zarr"</span><span class="p">,</span> <span class="o">**</span><span class="n">open_zarr_kwargs</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_open_cog</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -603,7 +603,7 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 
         <span class="n">open_cog_kwargs</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;open_cog_kwargs&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_mapper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"open_cog_kwargs"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asset_stac</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
         <span class="p">)</span> <span class="o">|</span> <span class="n">kwargs</span>
 
         <span class="k">return</span> <span class="n">rxr</span><span class="o">.</span><span class="n">open_rasterio</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="p">,</span> <span class="o">**</span><span class="n">open_cog_kwargs</span><span class="p">)</span>
@@ -612,24 +612,24 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">ds</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform any dataset selections here.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Perform any dataset selections here."""</span>
 
-        <span class="n">intersects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;search_terms&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;intersects&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">intersects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"search_terms"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"intersects"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="c1"># Intersection applies to spatial data</span>
 
-        <span class="n">datetime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;search_terms&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;datetime&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="c1"># Datetime can only be applied to &#39;time&#39; dimension.</span>
+        <span class="n">datetime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"search_terms"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"datetime"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># Datetime can only be applied to 'time' dimension.</span>
 
-        <span class="n">query</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;search_terms&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;query&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"search_terms"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"query"</span><span class="p">,</span> <span class="p">[])</span>
 
         <span class="n">vq</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">ql</span> <span class="ow">in</span> <span class="n">query</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;variables&quot;</span> <span class="ow">in</span> <span class="n">ql</span><span class="p">:</span>
-                <span class="n">vq</span> <span class="o">=</span> <span class="n">ql</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s2">"variables"</span> <span class="ow">in</span> <span class="n">ql</span><span class="p">:</span>
+                <span class="n">vq</span> <span class="o">=</span> <span class="n">ql</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
-        <span class="n">variables</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variables&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vq</span>
-        <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sel&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">isel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isel&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">variables</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vq</span>
+        <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sel"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">isel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"isel"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
         <span class="n">spatial_dims</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">intersects</span><span class="p">:</span>
@@ -637,26 +637,26 @@
             <span class="n">spatial_dims</span> <span class="o">=</span> <span class="n">_find_spatial_dims</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">spatial_dims</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Polygon&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Polygon"</span><span class="p">:</span>
 
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">intersects</span><span class="p">[</span><span class="s2">&quot;coordinates&quot;</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-                    <span class="n">coords</span> <span class="o">=</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">&quot;coordinates&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">intersects</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">coords</span> <span class="o">=</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">coords</span> <span class="o">=</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">&quot;coordinates&quot;</span><span class="p">]</span>
+                    <span class="n">coords</span> <span class="o">=</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]</span>
 
                 <span class="n">select</span> <span class="o">=</span> <span class="n">_decode_polygon</span><span class="p">(</span><span class="n">spatial_dims</span><span class="p">,</span> <span class="n">coords</span><span class="p">)</span>
                 <span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="o">**</span><span class="n">select</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="s2">&quot;Unsupported intersection type for Single Search Selection - &quot;</span>
-                    <span class="s2">&quot;AOI not applied.&quot;</span>
+                    <span class="s2">"Unsupported intersection type for Single Search Selection - "</span>
+                    <span class="s2">"AOI not applied."</span>
                 <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">datetime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;time&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"time"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="s2">&quot;Datetime selection could not be applied - &quot;</span><span class="p">,</span>
-                    <span class="s1">&#39;no &quot;time&quot; dimension present.&#39;</span><span class="p">,</span>
+                    <span class="s2">"Datetime selection could not be applied - "</span><span class="p">,</span>
+                    <span class="s1">'no "time" dimension present.'</span><span class="p">,</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">datetime</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -675,14 +675,14 @@
             <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                        <span class="s2">&quot;Variable selection could not be applied - &quot;</span><span class="p">,</span>
-                        <span class="sa">f</span><span class="s1">&#39;no &quot;</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">&quot; variable present.&#39;</span><span class="p">,</span>
+                        <span class="s2">"Variable selection could not be applied - "</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s1">'no "</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">" variable present.'</span><span class="p">,</span>
                     <span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">keep_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">keep_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;No variables kept in current selection - </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"No variables kept in current selection - </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
 
             <span class="n">drop_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">all_vars</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">keep_vars</span><span class="p">)))</span>
@@ -699,24 +699,24 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">fl</span><span class="p">:</span> <span class="n">FieldList</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FieldList</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform any dataset subspaces here.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Perform any dataset subspaces here."""</span>
         <span class="k">if</span> <span class="n">cf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">&#39;Package &quot;cf-python&quot; not installed&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s1">'Package "cf-python" not installed'</span><span class="p">)</span>
 
         <span class="c1"># Get relevant search terms</span>
-        <span class="n">intersects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;search_terms&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;intersects&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">datetime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;search_terms&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;datetime&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">query</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;search_terms&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;query&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">intersects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"search_terms"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"intersects"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">datetime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"search_terms"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"datetime"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"search_terms"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"query"</span><span class="p">,</span> <span class="p">[])</span>
 
         <span class="c1"># Get data selection choices</span>
         <span class="n">vq</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">ql</span> <span class="ow">in</span> <span class="n">query</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;variables&quot;</span> <span class="ow">in</span> <span class="n">ql</span><span class="p">:</span>
-                <span class="n">vq</span> <span class="o">=</span> <span class="n">ql</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s2">"variables"</span> <span class="ow">in</span> <span class="n">ql</span><span class="p">:</span>
+                <span class="n">vq</span> <span class="o">=</span> <span class="n">ql</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
-        <span class="n">variables</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variables&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vq</span>
-        <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sel&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">isel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isel&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">variables</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vq</span>
+        <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sel"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">isel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"isel"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
         <span class="c1"># Filter the FieldList to the requested variables</span>
         <span class="n">fl_selection</span> <span class="o">=</span> <span class="n">fl</span>
@@ -724,18 +724,18 @@
             <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fl_selection</span><span class="p">:</span>
                 <span class="n">field</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
 
-            <span class="c1"># &#39;variables&#39; input is a list so unpack as arguments</span>
+            <span class="c1"># 'variables' input is a list so unpack as arguments</span>
             <span class="c1"># to select_by_ncvar</span>
             <span class="n">fl_selection</span> <span class="o">=</span> <span class="n">fl</span><span class="o">.</span><span class="n">select_by_ncvar</span><span class="p">(</span><span class="o">*</span><span class="n">variables</span><span class="p">)</span>
 
             <span class="c1"># Returns empty fieldlist if no fields captured by selection</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">fl_selection</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="s2">&quot;Variable selection could not be applied: &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;no such variables in FieldList: </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="s2">"Variable selection could not be applied: "</span>
+                    <span class="sa">f</span><span class="s2">"no such variables in FieldList: </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No variable selection provided.&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No variable selection provided."</span><span class="p">)</span>
 
         <span class="c1"># Create output FieldList</span>
         <span class="n">out</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">FieldList</span><span class="p">()</span>
@@ -750,12 +750,12 @@
 
             <span class="c1"># Apply polygon selection on spatial dimensions</span>
             <span class="c1"># Check for horizontal X coordinate and horizontal X coordinate</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">dimension_coordinate</span><span class="p">(</span><span class="s2">&quot;X&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-            <span class="n">y</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">dimension_coordinate</span><span class="p">(</span><span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">dimension_coordinate</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">dimension_coordinate</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">y</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">intersects</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">intersects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;Polygon&quot;</span><span class="p">:</span>
-                    <span class="n">coords</span> <span class="o">=</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">&quot;coordinates&quot;</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">intersects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Polygon"</span><span class="p">:</span>
+                    <span class="n">coords</span> <span class="o">=</span> <span class="n">intersects</span><span class="p">[</span><span class="s2">"coordinates"</span><span class="p">]</span>
                     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                         <span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
@@ -772,19 +772,19 @@
                     <span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                        <span class="s2">&quot;Unsupported intersection type for Single Search &quot;</span>
-                        <span class="s2">&quot;Selection - AOI not applied.&quot;</span>
+                        <span class="s2">"Unsupported intersection type for Single Search "</span>
+                        <span class="s2">"Selection - AOI not applied."</span>
                     <span class="p">)</span>
 
             <span class="c1"># Apply datetime selection if requested</span>
             <span class="k">if</span> <span class="n">datetime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">if</span> <span class="ow">not</span> <span class="n">field</span><span class="o">.</span><span class="n">coordinate</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">field</span><span class="o">.</span><span class="n">coordinate</span><span class="p">(</span><span class="s2">"time"</span><span class="p">):</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                        <span class="s2">&quot;Time selection could not be applied to &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">: field has no time coordinate.&quot;</span>
+                        <span class="s2">"Time selection could not be applied to "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">: field has no time coordinate."</span>
                     <span class="p">)</span>
 
-                <span class="c1"># Needs decoding from &#39;start/end&#39; format</span>
+                <span class="c1"># Needs decoding from 'start/end' format</span>
                 <span class="n">dt_query</span> <span class="o">=</span> <span class="n">_decode_datetime_cf</span><span class="p">(</span><span class="n">datetime</span><span class="p">)</span>
                 <span class="n">field</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">subspace</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="n">dt_query</span><span class="p">)</span>
 
@@ -807,27 +807,27 @@
         <span class="k">return</span> <span class="n">cf</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_visibility</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Determine if this product is reachable&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Determine if this product is reachable"""</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">):</span>
             <span class="c1"># Check local path</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">&quot;local-only&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">"local-only"</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="p">):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">&quot;unreachable&quot;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">"unreachable"</span>
             <span class="k">return</span>
 
         <span class="c1"># Check remote link</span>
         <span class="n">check_ref</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">&quot;zarr&quot;</span><span class="p">:</span>
-            <span class="n">check_ref</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="si">}</span><span class="s2">/.zmetadata&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cloud_format</span> <span class="o">==</span> <span class="s2">"zarr"</span><span class="p">:</span>
+            <span class="n">check_ref</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="si">}</span><span class="s2">/.zmetadata"</span>
 
         <span class="n">status</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">check_ref</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">status</span><span class="o">.</span><span class="n">status_code</span> <span class="o">!=</span> <span class="mi">200</span><span class="p">:</span>
             <span class="c1"># Check local link</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">&quot;local-only&quot;</span>
-            <span class="n">local_ref</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;https://dap.ceda.ac.uk&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">"local-only"</span>
+            <span class="n">local_ref</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">href</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"https://dap.ceda.ac.uk"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">local_ref</span><span class="p">):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">&quot;unreachable&quot;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">visibility</span> <span class="o">=</span> <span class="s2">"unreachable"</span>
             <span class="k">return</span>
         <span class="k">return</span></div>
 
@@ -836,10 +836,10 @@
 <div class="viewcode-block" id="DataPointCluster">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCluster">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataPointCluster</span><span class="p">(</span><span class="n">UIMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A set of non-combined datasets opened using the DataPointSearch</span>
 <span class="sd">    ``to_dataset()`` method. Has some additional properties over a</span>
-<span class="sd">    list of datasets.&quot;&quot;&quot;</span>
+<span class="sd">    list of datasets."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -850,7 +850,7 @@
         <span class="n">data_selection</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">show_unreachable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialise a cluster of datasets from a set of assets.</span>
+<span class="w">        </span><span class="sd">"""Initialise a cluster of datasets from a set of assets.</span>
 
 <span class="sd">        :param products:    (list) A list of DataPoint cloud product objects.</span>
 
@@ -862,9 +862,9 @@
 <span class="sd">            convert all hrefs and internal Kerchunk links to use local paths.</span>
 
 <span class="sd">        :param show_unreachable: (bool) Show the hidden assets that DataPoint has determined are currently unreachable.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">parent_id</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hash_id</span><span class="p">(</span><span class="n">parent_id</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">parent_id</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hash_id</span><span class="p">(</span><span class="n">parent_id</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_local_only</span> <span class="o">=</span> <span class="n">local_only</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_selection</span> <span class="o">=</span> <span class="n">data_selection</span>
@@ -883,136 +883,136 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span> <span class="o">=</span> <span class="n">meta</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">&quot;products&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">products</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">[</span><span class="s2">"products"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">products</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;String representation of this class&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&lt;DataPointCluster: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="si">}</span><span class="s2"> (Datasets: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">)</span><span class="si">}</span><span class="s2">)&gt;&quot;</span>
+<span class="w">        </span><span class="sd">"""String representation of this class"""</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;DataPointCluster: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_id</span><span class="si">}</span><span class="s2"> (Datasets: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">)</span><span class="si">}</span><span class="s2">)&gt;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Index this object to obtain a DataPointCloudProduct</span>
 <span class="sd">        by ID or position in the cluster.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
             <span class="n">index</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="n">index</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1">&quot; not found in available products.&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1">" not found in available products.'</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">products</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">DataPointCloudProduct</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;List of products contained within this cluster&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""List of products contained within this cluster"""</span>
         <span class="k">return</span> <span class="p">[</span>
             <span class="n">v</span>
             <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">visibility</span> <span class="o">!=</span> <span class="s2">&quot;unreachable&quot;</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">show_unreachable</span>
+            <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">visibility</span> <span class="o">!=</span> <span class="s2">"unreachable"</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">show_unreachable</span>
         <span class="p">]</span>
 
 <div class="viewcode-block" id="DataPointCluster.help">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCluster.help">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">help</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Helper function - lists methods that can be utilised for this class&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;DataPointCluster Help:&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &gt; cluster.info() - basic cluster information&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &gt; cluster.open_dataset(index/id) - open a specific dataset in xarray&quot;</span><span class="p">)</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">DataPointCluster</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">help</span><span class="p">(</span><span class="n">additionals</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;products&quot;</span><span class="p">])</span></div>
+<span class="w">        </span><span class="sd">"""Helper function - lists methods that can be utilised for this class"""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"DataPointCluster Help:"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" &gt; cluster.info() - basic cluster information"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" &gt; cluster.open_dataset(index/id) - open a specific dataset in xarray"</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">DataPointCluster</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">help</span><span class="p">(</span><span class="n">additionals</span><span class="o">=</span><span class="p">[</span><span class="s2">"products"</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="DataPointCluster.info">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCluster.info">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Information about this object instance.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Information about this object instance."""</span>
         <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">())</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Notebooks representation of this class&quot;&quot;&quot;</span>
-        <span class="nb">repr</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Products:&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Notebooks representation of this class"""</span>
+        <span class="nb">repr</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Products:"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">visibility</span> <span class="o">!=</span> <span class="s2">&quot;all&quot;</span><span class="p">:</span>
-                <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; - </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">cloud_format</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">visibility</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">visibility</span> <span class="o">!=</span> <span class="s2">"all"</span><span class="p">:</span>
+                <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">" - </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">cloud_format</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">visibility</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; - </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">cloud_format</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">)</span>
+                <span class="nb">repr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">" - </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">cloud_format</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">)</span>
 
 <div class="viewcode-block" id="DataPointCluster.open_dataset">
 <a class="viewcode-back" href="../../../core_cloud.html#ceda_datapoint.core.cloud.DataPointCluster.open_dataset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">open_dataset</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;xarray&quot;</span><span class="p">,</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"xarray"</span><span class="p">,</span>
         <span class="n">local_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Open a dataset from within this cluster&#39;s cloud products. A</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Open a dataset from within this cluster's cloud products. A</span>
 <span class="sd">        dataset can be indexed either by id or position within this</span>
-<span class="sd">        cluster&#39;s set of datasets.</span>
+<span class="sd">        cluster's set of datasets.</span>
 
 <span class="sd">        :param id:  (str) The ID or index of the dataset in the resulting cluster.</span>
 
 <span class="sd">        :param mode:  (str) Library to use for opening datasets. Can be either</span>
-<span class="sd">            &#39;xarray&#39;, returning a `xr.Dataset` object, or &#39;cf&#39;, returning a</span>
+<span class="sd">            'xarray', returning a `xr.Dataset` object, or 'cf', returning a</span>
 <span class="sd">            `cf.FieldList` object.</span>
 
 <span class="sd">        :param local_only:  (bool) Switch to using local-only files - DataPoint will</span>
 <span class="sd">            convert all hrefs and internal Kerchunk links to use local paths. Note</span>
-<span class="sd">            that local_only is only available for the &#39;xarray&#39; mode.</span>
+<span class="sd">            that local_only is only available for the 'xarray' mode.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;xarray&quot;</span><span class="p">,</span> <span class="s2">&quot;cf&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"xarray"</span><span class="p">,</span> <span class="s2">"cf"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s1">&#39;Only &quot;xarray&quot; and &quot;cf&quot; are valid modes. Got mode of: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="sa">f</span><span class="s1">'Only "xarray" and "cf" are valid modes. Got mode of: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">'</span>
             <span class="p">)</span>
 
         <span class="n">local_only</span> <span class="o">=</span> <span class="n">local_only</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_only</span>
 
-        <span class="k">if</span> <span class="n">local_only</span> <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;cf&quot;</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&#39;local_only&#39; is not supported in &#39;cf&#39; mode.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">local_only</span> <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"cf"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'local_only' is not supported in 'cf' mode."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
             <span class="nb">id</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="nb">id</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="nb">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot; not found in available datasets.&#39;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">" not found in available datasets.'</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="n">product</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_products</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;xarray&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"xarray"</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">product</span><span class="o">.</span><span class="n">open_dataset_with_xr</span><span class="p">(</span><span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;cf&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"cf"</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">product</span><span class="o">.</span><span class="n">open_dataset_with_cf</span><span class="p">(</span><span class="n">local_only</span><span class="o">=</span><span class="n">local_only</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">open_datasets</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">&#39;&quot;Combine&quot; feature has not yet been implemented&#39;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'"Combine" feature has not yet been implemented'</span><span class="p">)</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_zarr_kwargs_default</span><span class="p">(</span><span class="n">add_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add any default kwargs for specific requests.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Add any default kwargs for specific requests."""</span>
 
     <span class="n">add_kwargs</span> <span class="o">=</span> <span class="n">add_kwargs</span> <span class="ow">or</span> <span class="p">{}</span>
 
     <span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;consolidated&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"consolidated"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">}</span>
     <span class="k">return</span> <span class="n">defaults</span> <span class="o">|</span> <span class="n">add_kwargs</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_kerchunk_make_local</span><span class="p">(</span><span class="n">href</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fetch a kerchunk file, open as json content and do find/replace</span>
 <span class="sd">    to access local files only.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">href_local</span> <span class="o">=</span> <span class="n">href</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">CEDA_DAP_PREFIX</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">href_local</span> <span class="o">=</span> <span class="n">href</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">CEDA_DAP_PREFIX</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">href_local</span><span class="p">):</span>
         <span class="n">attempts</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1026,21 +1026,21 @@
 
         <span class="k">if</span> <span class="n">attempts</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">success</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;File </span><span class="si">{</span><span class="n">href</span><span class="si">}</span><span class="s2">: Download unsuccessful - &quot;</span>
-                <span class="s2">&quot;could not download the file successfully (tried 3 times)&quot;</span>
+                <span class="sa">f</span><span class="s2">"File </span><span class="si">{</span><span class="n">href</span><span class="si">}</span><span class="s2">: Download unsuccessful - "</span>
+                <span class="s2">"could not download the file successfully (tried 3 times)"</span>
             <span class="p">)</span>
         <span class="n">refs</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">href_local</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">refs</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
-    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">refs</span><span class="p">[</span><span class="s2">&quot;refs&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">refs</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
             <span class="n">url</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">url</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">CEDA_DAP_PREFIX</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">url</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">CEDA_DAP_PREFIX</span> <span class="o">+</span> <span class="s2">"/"</span><span class="p">):</span>
                 <span class="c1"># Map URL to local path</span>
-                <span class="n">local_path</span> <span class="o">=</span> <span class="n">url</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">CEDA_DAP_PREFIX</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">)</span>
+                <span class="n">local_path</span> <span class="o">=</span> <span class="n">url</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">CEDA_DAP_PREFIX</span> <span class="o">+</span> <span class="s2">"/"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">)</span>
 
                 <span class="c1"># Normalize path</span>
                 <span class="n">local_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span>
@@ -1048,12 +1048,12 @@
                 <span class="c1"># Validate existence (critical for local_only mode)</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">local_path</span><span class="p">):</span>
                     <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Missing local file for kerchunk reference: &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2"> expected at: </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Missing local file for kerchunk reference: "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2"> expected at: </span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
 
                 <span class="c1"># Convert to proper file URI</span>
-                <span class="n">refs</span><span class="p">[</span><span class="s2">&quot;refs&quot;</span><span class="p">][</span><span class="n">key</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;file://</span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="n">refs</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">][</span><span class="n">key</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"file://</span><span class="si">{</span><span class="n">local_path</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="k">return</span> <span class="n">refs</span>
 </pre></div>

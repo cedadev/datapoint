@@ -85,9 +85,9 @@
            <div itemprop="articleBody">
              
   <h1>Source code for ceda_datapoint.mixins.properties</h1><div class="highlight"><pre>
-<span></span><span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Daniel Westwood&quot;</span>
-<span class="n">__contact__</span> <span class="o">=</span> <span class="s2">&quot;daniel.westwood@stfc.ac.uk&quot;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">&quot;Copyright 2024 United Kingdom Research and Innovation&quot;</span>
+<span></span><span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Daniel Westwood"</span>
+<span class="n">__contact__</span> <span class="o">=</span> <span class="s2">"daniel.westwood@stfc.ac.uk"</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright 2024 United Kingdom Research and Innovation"</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
@@ -104,89 +104,89 @@
 <div class="viewcode-block" id="PropertiesMixin">
 <a class="viewcode-back" href="../../../mixins.html#ceda_datapoint.mixins.properties.PropertiesMixin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PropertiesMixin</span><span class="p">(</span><span class="n">UIMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Mixin for Item/Cloud product objects where specific properties</span>
 <span class="sd">    apply to all sub-elements of the object.</span>
 
 <span class="sd">    All Objects under PropertiesMixin must have a _mapper attachment.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_mapper&quot;</span><span class="p">]</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_mapper"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="PropertiesMixin.help">
 <a class="viewcode-back" href="../../../mixins.html#ceda_datapoint.mixins.properties.PropertiesMixin.help">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">help</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">additionals</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get all properties of this Mixin&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get all properties of this Mixin"""</span>
 
         <span class="n">additionals</span> <span class="o">=</span> <span class="n">additionals</span> <span class="ow">or</span> <span class="p">[]</span>
         <span class="n">additionals</span> <span class="o">+=</span> <span class="p">[</span>
-            <span class="s2">&quot;bbox&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;start_datetime&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;end_datetime&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;attributes&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;stac_attributes&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;variables&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;units&quot;</span><span class="p">,</span>
+            <span class="s2">"bbox"</span><span class="p">,</span>
+            <span class="s2">"start_datetime"</span><span class="p">,</span>
+            <span class="s2">"end_datetime"</span><span class="p">,</span>
+            <span class="s2">"attributes"</span><span class="p">,</span>
+            <span class="s2">"stac_attributes"</span><span class="p">,</span>
+            <span class="s2">"variables"</span><span class="p">,</span>
+            <span class="s2">"units"</span><span class="p">,</span>
         <span class="p">]</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">PropertiesMixin</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">help</span><span class="p">(</span><span class="n">additionals</span><span class="o">=</span><span class="n">additionals</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the bounding box for this object.</span>
-<span class="sd">        Stac_attrs is mapper-aware.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stac_attrs</span><span class="p">[</span><span class="s2">&quot;bbox&quot;</span><span class="p">]</span>
+<span class="sd">        Stac_attrs is mapper-aware."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stac_attrs</span><span class="p">[</span><span class="s2">"bbox"</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">start_datetime</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the start datetime for this object.</span>
-<span class="sd">        _properties is mapper-aware.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">[</span><span class="s2">&quot;start_datetime&quot;</span><span class="p">]</span>
+<span class="w">        </span><span class="sd">"""Get the start datetime for this object.</span>
+<span class="sd">        _properties is mapper-aware."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">[</span><span class="s2">"start_datetime"</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">end_datetime</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the end datetime for this object.</span>
-<span class="sd">        _properties is mapper-aware.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">[</span><span class="s2">&quot;end_datetime&quot;</span><span class="p">]</span>
+<span class="w">        </span><span class="sd">"""Get the end datetime for this object.</span>
+<span class="sd">        _properties is mapper-aware."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">[</span><span class="s2">"end_datetime"</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Attributes for this object listed under ``properties`` in the STAC record.</span>
 <span class="sd">        _properties is mapper-aware.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stac_attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Top-level attributes for this object in the STAC record.</span>
 <span class="sd">        _stac_attrs is mapper-aware.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stac_attrs</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the ``variables`` for this object if present.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_multiple_options</span><span class="p">([</span><span class="s2">&quot;variables&quot;</span><span class="p">,</span> <span class="s2">&quot;variable_long_name&quot;</span><span class="p">])</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_multiple_options</span><span class="p">([</span><span class="s2">"variables"</span><span class="p">,</span> <span class="s2">"variable_long_name"</span><span class="p">])</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">units</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the ``units`` for this object if present.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_multiple_options</span><span class="p">([</span><span class="s2">&quot;units&quot;</span><span class="p">,</span> <span class="s2">&quot;variable_units&quot;</span><span class="p">])</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_multiple_options</span><span class="p">([</span><span class="s2">"units"</span><span class="p">,</span> <span class="s2">"variable_units"</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_multiple_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Retrieve an attribute frokm the STAC record with multiple</span>
 <span class="sd">        possible names. e.g units or Units.</span>
 <span class="sd">        _properties is mapper-aware.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">attr</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">option</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">option</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">:</span>
@@ -197,17 +197,17 @@
                 <span class="k">continue</span>
 
         <span class="k">if</span> <span class="n">attr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Attribute not found from options: </span><span class="si">{</span><span class="n">options</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Attribute not found from options: </span><span class="si">{</span><span class="n">options</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">attr</span>
 
 <div class="viewcode-block" id="PropertiesMixin.get_attribute">
 <a class="viewcode-back" href="../../../mixins.html#ceda_datapoint.mixins.properties.PropertiesMixin.get_attribute">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_attribute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Retrieve a specific attribute from this object&#39;s STAC Record,</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Retrieve a specific attribute from this object's STAC Record,</span>
 <span class="sd">        from either the ``stac attributes`` or properties.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
             <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_properties</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
@@ -215,7 +215,7 @@
         <span class="k">if</span> <span class="n">attr</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stac_attrs</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stac_attrs</span><span class="p">[</span><span class="n">attr</span><span class="p">]</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Attribute &quot;</span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s1">&quot; not found.&#39;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Attribute "</span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s1">" not found.'</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 </div>
 
