@@ -367,7 +367,9 @@ class DataPointClient(UIMixin):
         print(
             " > client.search() - perform a search operation. For example syntax see the documentation."
         )
-        print(" > client.get_item() - Search all collections and retrieve an individual DataPointItem by its id")
+        print(
+            " > client.get_item() - Search all collections and retrieve an individual DataPointItem by its id"
+        )
         super(DataPointClient, cls).help()
 
     def info(self) -> None:
