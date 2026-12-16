@@ -446,7 +446,7 @@ class DataPointClient(UIMixin):
         """Search all collections (or one named collection) and retrieve an individual DataPointItem by its id"""
         collections = self.list_collections() if collection is None else [collection]
         search = self.search(collections, ids=id, max_items=1)
-        return search.items[id]
+        return search[id]
 
     def search(
         self,
