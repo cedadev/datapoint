@@ -479,6 +479,9 @@
         <span class="nb">print</span><span class="p">(</span>
             <span class="s2">" &gt; client.search() - perform a search operation. For example syntax see the documentation."</span>
         <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="s2">" &gt; client.get_item() - Search all collections (or one named collection) and retrieve an individual DataPointItem by its id"</span>
+        <span class="p">)</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">DataPointClient</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">help</span><span class="p">()</span></div>
 
 
@@ -561,6 +564,19 @@
             <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">pcoll</span><span class="o">.</span><span class="n">get_links</span><span class="p">():</span>
                 <span class="k">if</span> <span class="n">link</span><span class="o">.</span><span class="n">rel</span> <span class="o">==</span> <span class="s2">"child"</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" &gt; </span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">href</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DataPointClient.get_item">
+<a class="viewcode-back" href="../../../core_client.html#ceda_datapoint.core.client.DataPointClient.get_item">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_item</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">collection</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataPointItem</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Search all collections (or one named collection) and retrieve an individual DataPointItem by its id"""</span>
+        <span class="n">collections</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">list_collections</span><span class="p">()</span> <span class="k">if</span> <span class="n">collection</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">collection</span><span class="p">]</span>
+        <span class="n">search</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">collections</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">max_items</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">search</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="DataPointClient.search">
