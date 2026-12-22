@@ -367,6 +367,9 @@ class DataPointClient(UIMixin):
         print(
             " > client.search() - perform a search operation. For example syntax see the documentation."
         )
+        print(
+            " > client.get_item() - Search all collections (or one named collection) and retrieve an individual DataPointItem by its id"
+        )
         super(DataPointClient, cls).help()
 
     def info(self) -> None:
@@ -434,6 +437,16 @@ class DataPointClient(UIMixin):
             for link in pcoll.get_links():
                 if link.rel == "child":
                     print(f" > {link.href.split('/')[-1]}")
+
+    def get_item(
+        self,
+        id: str,
+        collection: str | None = None,
+    ) -> DataPointItem:
+        """Search all collections (or one named collection) and retrieve an individual DataPointItem by its id"""
+        collections = self.list_collections() if collection is None else [collection]
+        search = self.search(collections, ids=id, max_items=1)
+        return search[id]
 
     def search(
         self,
